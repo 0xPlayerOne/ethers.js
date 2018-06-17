@@ -37,7 +37,7 @@ function recoverPublicKey(digest, signature) {
         r: convert_1.arrayify(signature.r),
         s: convert_1.arrayify(signature.s)
     };
-    return '0x' + curve.recoverPubKey(convert_1.arrayify(digest), sig, signature.recoveryParam).getPublic(false, 'hex');
+    return '0x' + curve.recoverPubKey(convert_1.arrayify(digest), sig, signature.recoveryParam).encode('hex', false);
 }
 exports.recoverPublicKey = recoverPublicKey;
 function computePublicKey(key, compressed) {
