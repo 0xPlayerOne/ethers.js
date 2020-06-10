@@ -7,12 +7,8 @@ Documentation: [html](https://docs-beta.ethers.io/)
 TypeScript
 ==========
 
-
-
 Help
 ----
-
-
 
 ```
 Usage:
@@ -34,15 +30,6 @@ OTHER OPTIONS
     your bash history file. This is NOT recommended.
 ```
 
-
-
 Examples
 --------
 
-
-TODO
-
-
-
------
-**Content Hash:** 0ec816338871905483b5982dc90ebcc446a5466f8279ff0c741e0497656247c0

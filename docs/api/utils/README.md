@@ -7,11 +7,6 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Utilities
 =========
 
-
-These utilities are used extensively within the library, but
-are also quite useful for application developers.
-
-
 * [Application Binary Interface](abi)
   * [Interface](abi/interface)
     * [Creating Instances](abi/interface)
@@ -33,7 +28,9 @@ are also quite useful for application developers.
     * [ParamType](abi/fragments)
 * [Addresses](address)
   * [Address Formats](address)
-  * [Functions](address)
+  * [Converting and Verifying](address)
+  * [Derivation](address)
+  * [Contracts Addresses](address)
 * [BigNumber](bignumber)
   * [Types](bignumber)
   * [Creating Instances](bignumber)
@@ -64,8 +61,9 @@ are also quite useful for application developers.
   * [Methods](fixednumber)
   * [FixedFormat](fixednumber)
 * [Hashing Algorithms](hashing)
-  * [Cryptographic Hashing](hashing)
-  * [Common Hashing Helpers](hashing)
+  * [Cryptographic Hash Functions](hashing)
+  * [HMAC](hashing)
+  * [Hashing Helpers](hashing)
   * [Solidity Hashing Algorithms](hashing)
 * [HD Wallet](hdnode)
   * [Types](hdnode)
@@ -91,7 +89,3 @@ are also quite useful for application developers.
   * [Wordlist](wordlists)
   * [Languages](wordlists)
 
-
-
------
-**Content Hash:** 5be9157e89f865d007e6b7e1fb3bb47369a474882824264c5241e5bb05c80865

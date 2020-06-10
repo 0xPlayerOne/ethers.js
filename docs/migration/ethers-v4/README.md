@@ -7,19 +7,10 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Migration: From Ethers v4
 =========================
 
-
-
 BigNumber
 ---------
 
-
-
 ### Namespace
-
-
-Since [BigNumber](../../api/utils/bignumber) is used quite frequently, it has been moved to
-the top level of the umbrella package.
-
 
 ```
 // v4
@@ -31,16 +22,7 @@ ethers.BigNumber
 ethers.BigNumberish
 ```
 
-
-
 ### Creating Instances
-
-
-The `bigNumberify` method was always preferred over the constructor
-since it could short-circuit an object instantiation for [[bignumber]
-objects (since they are immutable). This has been moved to a static
-`from` class method.
-
 
 ```
 // v4
@@ -53,32 +35,17 @@ ethers.utils.bigNumberify(someValue);
 ethers.BigNumber.from(someValue)
 ```
 
-
-
 Contracts
 ---------
 
-
 ```
-TODO
+// @TODO
 ```
-
-
 
 Errors
 ------
 
-
-
 ### Namespace
-
-
-All errors now belong to the [Logger](../../api/utils/logger) class and the related functions
-have been moved to [Logger](../../api/utils/logger) instances, which can include a per-package
-version string.
-
-Global error fucntions have been moved [Logger](../../api/utils/logger) class methods.
-
 
 ```
 // v4
@@ -111,21 +78,10 @@ logger.warn(...)
 logger.info(...)
 ```
 
-
-
 Interface
 ---------
 
-
-The [Interface](../../api/utils/abi/interface) object has undergone the most dramatic changes.
-
-It is no longer a meta-class and now has methods that simplify handling
-contract interface operations without the need for object inspection and
-special edge cases.
-
-
 ### Functions
-
 
 ```
 // v4 (example: "transfer(address to, uint amount)")
@@ -143,10 +99,7 @@ interface.encodeData("transfer(address,uint)", [ to, amount ])
 interface.decodeResult("transfer(address to, uint256 amount)", data)
 ```
 
-
-
 ### Events
-
 
 ```
 // v4 (example: Transfer(address indexed, address indexed, uint256)
@@ -158,14 +111,7 @@ interface.encodeFilterTopics("Transfer", values)
 interface.encodeEventLog("Transfer", data, topics)
 ```
 
-
-
 ### Inspection
-
-
-Interrogating properties about a function or event can now (mostly) be
-done directly on the [Fragment](../../api/utils/abi/fragments) object.
-
 
 ```
 // v4
@@ -218,33 +164,19 @@ const eventSig = eventFragment.format()
 const topic = interface.getTopic(eventFragment)
 ```
 
-
-
 Utilities
 ---------
 
-
-
 ### Renaming
 
-
 ```
-TODO
+// @TODO
 ```
-
-
 
 Wallet
 ------
 
-
-
 ### Mnemonic Phrases
-
-
-The **mnemonic** phrase and related properties have been merged into
-a single `mnemonic` object, which also now includes the `locale`.
-
 
 ```
 // v4
@@ -258,8 +190,3 @@ wallet.mnemonic.phrase
 wallet.mnemonic.path
 ```
 
-
-
-
------
-**Content Hash:** 27061bfb6d646d514915e15779b869747049a93a7f75eda79a9f92fdb81b41ae

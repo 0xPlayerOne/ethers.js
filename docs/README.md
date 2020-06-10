@@ -7,66 +7,50 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Documentation
 =============
 
-
-
 What is Ethers?
 ---------------
-
-
-The ethers.js library aims to be a complete and compact library for
-interacting with the Ethereum Blockchain and its ecosystem. It was
-originally designed for use with [ethers.io](Users/ricmoo/Development/ethers/ethers.js-v5/https:/ethers.io) and
-has since expanded into a much more general-purpose library.
-
 
 Features
 --------
 
-
-
-
-* Keep your private keys in your client, **safe** and sound
-* Import and export **JSON wallets** (Geth, Parity and crowdsale)
-* Import and export BIP 39 **mnemonic phrases** (12 word backup phrases) and HD Wallets (English, Italian, Japanese, Korean, Simplified Chinese, Traditional Chinese; more coming soon)
-* Meta-classes create JavaScript objects from any contract ABI, including **ABIv2** and **Human-Readable ABI**
-* Connect to Ethereum nodes over [JSON-RPC](Users/ricmoo/Development/ethers/ethers.js-v5/https:/github.com/ethereum/wiki/wiki/JSON-RPC), [INFURA](Users/ricmoo/Development/ethers/ethers.js-v5/https:/infura.io), [Etherscan](Users/ricmoo/Development/ethers/ethers.js-v5/https:/etherscan.io), [Alchemy](Users/ricmoo/Development/ethers/ethers.js-v5/https:/alchemyapi.io), [Cloudflare](Users/ricmoo/Development/ethers/ethers.js-v5/https:/developers.cloudflare.com/distributed-web/ethereum-gateway) or [MetaMask](Users/ricmoo/Development/ethers/ethers.js-v5/https:/metamask.io).
-* **ENS names** are first-class citizens; they can be used anywhere an Ethereum addresses can be used
-* **Tiny** (~88kb compressed; 284kb uncompressed)
-* **Complete** functionality for all your Ethereum needs
-* Extensive [documentation](Users/ricmoo/Development/ethers/ethers.js-v5/https:/docs.ethers.io)
-* Large collection of **test cases** which are maintained and added to
-* Fully **TypeScript** ready, with definition files and full TypeScript source
-* **MIT License** (including *ALL* dependencies); completely open source to do with as you please
-
-
 Developer Documentation
 -----------------------
-
-
 
 * [Getting Started](getting-started)
   * [Installing](getting-started)
   * [Importing](getting-started)
-* [Concepts](concepts)
+  * [Common Terminology](getting-started)
+  * [Connecting to Ethereum: Metamask](getting-started)
+  * [Contracts](getting-started)
+  * [Signing Messages](getting-started)
+* [Ethereum Basics](concepts)
   * [Events](concepts/events)
     * [Solidity Topics](concepts/events)
+    * [Logs and Filtering](concepts/events)
   * [Gas](concepts/gas)
     * [Gas Price](concepts/gas)
     * [Gas Limit](concepts/gas)
+  * [Security](concepts/security)
+    * [Key Derivation Functions](concepts/security)
 * [Application Programming Interface](api)
   * [Contract Interaction](api/contract)
     * [Contract](api/contract/contract)
+      * [Creating Instances](api/contract/contract)
       * [Properties](api/contract/contract)
       * [Methods](api/contract/contract)
       * [Events](api/contract/contract)
       * [Meta-Class](api/contract/contract)
+    * [ContractFactory](api/contract/contract-factory)
+      * [Creating Instances](api/contract/contract-factory)
+      * [Properties](api/contract/contract-factory)
+      * [Methods](api/contract/contract-factory)
     * [Example: ERC-20 Contract](api/contract/example)
       * [Connecting to a Contract](api/contract/example)
-      * [Properties ^^//(inheritted from [[contract]])//^^](api/contract/example)
-      * [Methods ^^//(inheritted from [[contract]])//^^](api/contract/example)
-      * [Events ^^//(inheritted from Contract)//^^](api/contract/example)
-      * [Meta-Class Methods ^^//(added at Runtime)//^^](api/contract/example)
-      * [Meta-Class Filters ^^//(added at Runtime)//^^](api/contract/example)
+      * [Properties](api/contract/example)
+      * [Methods](api/contract/example)
+      * [Events](api/contract/example)
+      * [Meta-Class Methods](api/contract/example)
+      * [Meta-Class Filters](api/contract/example)
   * [Signers](api/signer)
     * [Signer](api/signer)
     * [Wallet](api/signer)
@@ -85,11 +69,12 @@ Developer Documentation
     * [JsonRpcProvider](api/providers/jsonrpc-provider)
       * [JsonRpcSigner](api/providers/jsonrpc-provider)
       * [JsonRpcUncheckedSigner](api/providers/jsonrpc-provider)
+      * [Node-Specific Methods](api/providers/jsonrpc-provider)
     * [API Providers](api/providers/api-providers)
       * [EtherscanProvider](api/providers/api-providers)
       * [InfuraProvider](api/providers/api-providers)
       * [AlchemyProvider](api/providers/api-providers)
-      * [CloudfrontProvider](api/providers/api-providers)
+      * [CloudflareProvider](api/providers/api-providers)
     * [Other Providers](api/providers/other)
       * [FallbackProvider](api/providers/other)
       * [IpcProvider](api/providers/other)
@@ -123,7 +108,9 @@ Developer Documentation
         * [ParamType](api/utils/abi/fragments)
     * [Addresses](api/utils/address)
       * [Address Formats](api/utils/address)
-      * [Functions](api/utils/address)
+      * [Converting and Verifying](api/utils/address)
+      * [Derivation](api/utils/address)
+      * [Contracts Addresses](api/utils/address)
     * [BigNumber](api/utils/bignumber)
       * [Types](api/utils/bignumber)
       * [Creating Instances](api/utils/bignumber)
@@ -154,8 +141,9 @@ Developer Documentation
       * [Methods](api/utils/fixednumber)
       * [FixedFormat](api/utils/fixednumber)
     * [Hashing Algorithms](api/utils/hashing)
-      * [Cryptographic Hashing](api/utils/hashing)
-      * [Common Hashing Helpers](api/utils/hashing)
+      * [Cryptographic Hash Functions](api/utils/hashing)
+      * [HMAC](api/utils/hashing)
+      * [Hashing Helpers](api/utils/hashing)
       * [Solidity Hashing Algorithms](api/utils/hashing)
     * [HD Wallet](api/utils/hdnode)
       * [Types](api/utils/hdnode)
@@ -201,6 +189,10 @@ Developer Documentation
         * [Nodes](api/other/assembly/ast)
     * [Hardware Wallets](api/other/hardware)
       * [LedgerSigner](api/other/hardware)
+  * [Experimental](api/experimental)
+    * [BrainWallet](api/experimental)
+    * [EIP1193Bridge](api/experimental)
+    * [NonceManager](api/experimental)
 * [Command Line Interfaces](cli)
   * [Sandbox Utility](cli/ethers)
     * [Help](cli/ethers)
@@ -240,24 +232,12 @@ Developer Documentation
 * [Flatworm Docs](documentation)
   * [Fragments](documentation)
   * [Markdown](documentation)
+  * [Code](documentation)
+  * [Tables](documentation)
   * [Configuration](documentation)
-  * [Extended Directive Functions](documentation)
+  * [Extensions](documentation)
 * [License and Copyright](license)
-
 
 Legacy Documentation
 --------------------
 
-
-This section will be kept up to date, linking to documentation of
-older versions of the library.
-
-
-
-* [version 4.0](Users/ricmoo/Development/ethers/ethers.js-v5/https:/docs.ethers.io/ethers.js)
-* [version 3.0](Users/ricmoo/Development/ethers/ethers.js-v5/https:/docs.ethers.io/ethers.js/v3.0/html)
-
-
-
------
-**Content Hash:** 1ccc27c4ba6e59efa2be69cc0fb345ea9c397f1f4444d08ec13780d0d1a46b60

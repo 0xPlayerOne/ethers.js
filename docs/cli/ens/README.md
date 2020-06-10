@@ -7,12 +7,8 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Ethereum Naming Service
 =======================
 
-
-
 Help
 ----
-
-
 
 ```
 Usage:
@@ -86,15 +82,6 @@ OTHER OPTIONS
     your bash history file. This is NOT recommended.
 ```
 
-
-
 Examples
 --------
 
-
-TODO examples
-
-
-
------
-**Content Hash:** d7930b78b29531a5f2ea467260bd5f809711fd1747a4c0d5781708c1c4db867e

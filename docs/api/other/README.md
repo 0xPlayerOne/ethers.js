@@ -7,12 +7,6 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Other Libraries
 ===============
 
-
-Now that ethers is more modular, it is possible to have additional
-ancillary packages, which are not part of the core but optionally
-add functionality only needed in certain situations.
-
-
 * [Assembly](assembly)
   * [Ethers ASM Dialect](assembly/dialect)
     * [Opcodes](assembly/dialect)
@@ -34,7 +28,3 @@ add functionality only needed in certain situations.
 * [Hardware Wallets](hardware)
   * [LedgerSigner](hardware)
 
-
-
------
-**Content Hash:** 90507a9035452f2463c81dc6ce204622750f4781dd52673cf666afae6e607577

@@ -7,19 +7,8 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Sandbox Utility
 ===============
 
-
-The sandbox utility provides a simple way to use the most common
-ethers utilities required during learning, debuging and managing
-interactions with the Ethereum network.
-
-If no command is given, it will enter a REPL interface with many
-of the ethers utilities already exposed.
-
-
 Help
 ----
-
-
 
 ```
 Usage:
@@ -89,16 +78,8 @@ OTHER OPTIONS
     your bash history file. This is NOT recommended.
 ```
 
-
-
 Examples
 --------
-
-
-
-### Creating Wallets
-
-
 
 ```
 /home/ethers> ethers init wallet.json
@@ -116,12 +97,6 @@ Saved:               wallet.json
 /home/ethers> ethers --network ropsten fund 0x485bcC23ae2E5038ec7ec9b8DCB2A6A6291cC003
 Transaction Hash: 0x8dc55b8f8dc8076acded97f9e3ed7d6162460c0221e2769806006b6d7d1156e0
 ```
-
-
-
-### Sending Ether and Tokens
-
-
 
 ```
 # Sending ether
@@ -169,12 +144,6 @@ Response:
   Hash:  0xd609ecb7e3b5e8d36fd781dffceede3975ece6774b6322ea56cf1e4d0a17e3a1
 ```
 
-
-
-### Signing Messages
-
-
-
 ```
 /home/ethers> ethers --account wallet.json sign-message 'Hello World'
 Password (wallet.json): ******
@@ -192,51 +161,60 @@ Signature
   recid:  0
 ```
 
-
-
 ### Scripting
 
-
-The `eval` command can be used to execute simple one-line scripts from
-the command line to be passed into other commands or stored in script
-environment variables.
-
+```
+/home/ethers> ethers --network ropsten \
+               --account wallet.json \
+               eval \
+               'accounts[0].getBalance().then(b => formatEther(b))'
+3.141592653589793238
+```
 
 ```
-# Get the formatted balance of an account
-/home/ethers> ethers --network ropsten --account wallet.json eval 'accounts[0].getBalance().then(b => formatEther(b))'
-3.141592653589793238
-
-# Get the current block number
-/home/ethers> ethers --network rinkeby eval "provider.getBlockNumber()"
+/home/ethers> ethers --network rinkeby \
+               eval "provider.getBlockNumber()"
 5761009
+```
 
-# Convert a Solidity signature to JSON
-/home/ethers> ethers eval 'utils.Fragment.from("function balanceOf(address owner) view returns (uint)").format("json")' 
-{"type":"function","name":"balanceOf","constant":true,"stateMutability":"view","payble":false,"inputs":[{"type":"address","name":"owner"}],"ouputs":[{"type":"uint256"}]}
+```
+/home/ethers> ethers eval 'utils.Fragment.from(
+               "function balanceOf(address) view returns (uint)"
+              ).format("json")' | json_pp
+{
+   "inputs" : [
+      {
+         "type" : "address",
+         "name" : "owner"
+      }
+   ],
+   "type" : "function",
+   "payble" : false,
+   "stateMutability" : "view",
+   "ouputs" : [
+      {
+         "type" : "uint256"
+      }
+   ],
+   "name" : "balanceOf",
+   "constant" : true
+}
+```
 
-# Compute a topic hash
+```
 /home/ricmoo> ethers eval 'id("Transfer(address,address,uint256")'
 0xd99659a21de82e379975ce8df556f939a4ccb95e92144f38bb0dd35730ffcdd5
+```
 
-# Create a random mnemonic
+```
 /home/ricmoo> ethers eval 'Wallet.createRandom().mnemonic'
 useful pond inch knock ritual matrix giggle attend dilemma convince coach amazing
 ```
 
-
-
 ### Using Mnemonics (with a password)
 
-
-All mnemonic phrases have a password, but the default is to use the empty
-string (i.e. `""`) as the password. If you have a password on your
-mnemonic, the `--mnemonic-password` will prompt for the password to
-use to decrypt the account.
-
-
 ```
-/home/ricmoo> ethers --account public-mnemonic.txt --mnemonic-password
+/home/ricmoo> ethers --account mnemonic.txt --mnemonic-password
 Password (mnemonic): ******
 network: homestead (chainId: 1)
 homestead> accounts[0].getAddress()
@@ -245,17 +223,7 @@ homestead> accounts[0].getAddress()
 homestead>
 ```
 
-
-
 ### Using Mnemonics (with experimental memory-hard passwords)
-
-
-The `--xxx-mnemonic-password` is similar to the `--mnemonic-password` options,
-which uses a password to decrypt the account for a mnemonic, however it passes
-the password through the [scrypt](../../Users/ricmoo/Development/ethers/ethers.js-v5/https:/en.wikipedia.org/wiki/Scrypt)
-*password-based key derivation function* first, which is intentionally slow and makes
-a brute-force attack far more difficult.
-
 
 ```
 /home/ricmoo> ethers --account mnemonic.txt --xxx-mnemonic-password
@@ -268,15 +236,8 @@ homestead> accounts[0].getAddress()
 homestead>
 ```
 
-
-
 #### Note
 
 This is still an experimental feature (hence the `xxx`).
 
 
-
-
-
------
-**Content Hash:** 634cbc81bb5078d3676f94600cb7b4083777ff1b02e4681ae52ad62e5962bf5a

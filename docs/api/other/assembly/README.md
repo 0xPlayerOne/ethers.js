@@ -7,8 +7,6 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Assembly
 ========
 
-
-
 * [Ethers ASM Dialect](dialect)
   * [Opcodes](dialect)
   * [Labels](dialect)
@@ -27,7 +25,3 @@ Assembly
   * [Types](ast)
   * [Nodes](ast)
 
-
-
------
-**Content Hash:** c29497e2f7fe90669ffd6c67b0231649074fcb869470caa58750ddbc39905727

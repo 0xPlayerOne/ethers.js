@@ -7,23 +7,24 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Application Programming Interface
 =================================
 
-
-Here...
-
-
 * [Contract Interaction](contract)
   * [Contract](contract/contract)
+    * [Creating Instances](contract/contract)
     * [Properties](contract/contract)
     * [Methods](contract/contract)
     * [Events](contract/contract)
     * [Meta-Class](contract/contract)
+  * [ContractFactory](contract/contract-factory)
+    * [Creating Instances](contract/contract-factory)
+    * [Properties](contract/contract-factory)
+    * [Methods](contract/contract-factory)
   * [Example: ERC-20 Contract](contract/example)
     * [Connecting to a Contract](contract/example)
-    * [Properties ^^//(inheritted from [[contract]])//^^](contract/example)
-    * [Methods ^^//(inheritted from [[contract]])//^^](contract/example)
-    * [Events ^^//(inheritted from Contract)//^^](contract/example)
-    * [Meta-Class Methods ^^//(added at Runtime)//^^](contract/example)
-    * [Meta-Class Filters ^^//(added at Runtime)//^^](contract/example)
+    * [Properties](contract/example)
+    * [Methods](contract/example)
+    * [Events](contract/example)
+    * [Meta-Class Methods](contract/example)
+    * [Meta-Class Filters](contract/example)
 * [Signers](signer)
   * [Signer](signer)
   * [Wallet](signer)
@@ -42,11 +43,12 @@ Here...
   * [JsonRpcProvider](providers/jsonrpc-provider)
     * [JsonRpcSigner](providers/jsonrpc-provider)
     * [JsonRpcUncheckedSigner](providers/jsonrpc-provider)
+    * [Node-Specific Methods](providers/jsonrpc-provider)
   * [API Providers](providers/api-providers)
     * [EtherscanProvider](providers/api-providers)
     * [InfuraProvider](providers/api-providers)
     * [AlchemyProvider](providers/api-providers)
-    * [CloudfrontProvider](providers/api-providers)
+    * [CloudflareProvider](providers/api-providers)
   * [Other Providers](providers/other)
     * [FallbackProvider](providers/other)
     * [IpcProvider](providers/other)
@@ -80,7 +82,9 @@ Here...
       * [ParamType](utils/abi/fragments)
   * [Addresses](utils/address)
     * [Address Formats](utils/address)
-    * [Functions](utils/address)
+    * [Converting and Verifying](utils/address)
+    * [Derivation](utils/address)
+    * [Contracts Addresses](utils/address)
   * [BigNumber](utils/bignumber)
     * [Types](utils/bignumber)
     * [Creating Instances](utils/bignumber)
@@ -111,8 +115,9 @@ Here...
     * [Methods](utils/fixednumber)
     * [FixedFormat](utils/fixednumber)
   * [Hashing Algorithms](utils/hashing)
-    * [Cryptographic Hashing](utils/hashing)
-    * [Common Hashing Helpers](utils/hashing)
+    * [Cryptographic Hash Functions](utils/hashing)
+    * [HMAC](utils/hashing)
+    * [Hashing Helpers](utils/hashing)
     * [Solidity Hashing Algorithms](utils/hashing)
   * [HD Wallet](utils/hdnode)
     * [Types](utils/hdnode)
@@ -158,8 +163,8 @@ Here...
       * [Nodes](other/assembly/ast)
   * [Hardware Wallets](other/hardware)
     * [LedgerSigner](other/hardware)
+* [Experimental](experimental)
+  * [BrainWallet](experimental)
+  * [EIP1193Bridge](experimental)
+  * [NonceManager](experimental)
 
-
-
------
-**Content Hash:** 792936ddc8c609e435d356c2bfde1adacf9f0b5b708481720f22081f1a61f73d

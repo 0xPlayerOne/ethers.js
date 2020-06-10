@@ -7,8 +7,6 @@ Documentation: [html](https://docs-beta.ethers.io/)
 Application Binary Interface
 ============================
 
-
-
 * [Interface](interface)
   * [Creating Instances](interface)
   * [Properties](interface)
@@ -28,7 +26,3 @@ Application Binary Interface
   * [FunctionFragment](fragments)
   * [ParamType](fragments)
 
-
-
------
-**Content Hash:** 8705c8efbee955960d66f6e6a387af64ad3392dc48f0db81645c1b900ff315e8
