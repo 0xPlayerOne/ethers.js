@@ -10,15 +10,15 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const path_1 = require("../path");
+const local_1 = require("../local");
 (function () {
     return __awaiter(this, void 0, void 0, function* () {
-        const deps = path_1.getDependencies();
-        const dependencies = Object.keys(deps).reduce((accum, name) => {
-            if (!path_1.isEthers(name)) {
-                accum[name] = deps[name];
-            }
-            return accum;
-        }, {});
-        path_1.updateJson(path_1.dirs.rootPackageJsonPath, { dependencies });
+        const dependencies = local_1.getDependencies(null, (name) => {
+            return !path_1.isEthers(name);
+        });
+        local_1.updateJson(path_1.dirs.rootPackageJsonPath, { dependencies });
     });
-})();
+})().catch((error) => {
+    console.log(`Error running ${process.argv[0]}: ${error.message}`);
+    process.exit(1);
+});
