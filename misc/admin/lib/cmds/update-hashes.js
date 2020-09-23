@@ -9,6 +9,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const git_1 = require("../git");
 const local_1 = require("../local");
 const log_1 = require("../log");
 const path_1 = require("../path");
@@ -19,9 +20,9 @@ const path_1 = require("../path");
         for (let i = 0; i < path_1.dirnames.length; i++) {
             progress(i / path_1.dirnames.length);
             const dirname = path_1.dirnames[i];
+            const gitHead = yield git_1.getGitTag(path_1.resolve("packages", dirname));
             const tarballHash = local_1.computeTarballHash(dirname);
-            //console.log(dirname, tarballHash);
-            local_1.updateJson(path_1.getPackageJsonPath(dirname), { tarballHash });
+            local_1.updateJson(path_1.getPackageJsonPath(dirname), { gitHead, tarballHash });
         }
         progress(1);
     });
