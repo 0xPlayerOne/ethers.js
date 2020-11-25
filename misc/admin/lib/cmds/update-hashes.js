@@ -9,7 +9,6 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-//import { getGitTag } from "../git";
 const local_1 = require("../local");
 const log_1 = require("../log");
 const path_1 = require("../path");
